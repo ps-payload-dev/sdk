@@ -220,6 +220,17 @@ int kernel_get_ucred_caps(int pid, unsigned char caps[16]);
 int kernel_set_ucred_caps(int pid, const unsigned char caps[16]);
 int kernel_get_qaflags(unsigned char qaflags[16]);
 int kernel_set_qaflags(const unsigned char qaflags[16]);
+
+int kernel_get_targetid(unsigned char *targetid);
+int kernel_set_targetid(unsigned char targetid);
+
+#if defined(__PROSPERO__)
+int kernel_get_utokflags(unsigned char *utokflags);
+int kernel_set_utokflags(unsigned char utokflags);
+
+int kernel_get_secflags(unsigned int *secflags);
+int kernel_set_secflags(unsigned int secflags);
+#endif
 int kernel_get_ucred_uid(int pid);
 int kernel_set_ucred_uid(int pid, unsigned int uid);
 int kernel_get_ucred_ruid(int pid);

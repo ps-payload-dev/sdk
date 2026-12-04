@@ -312,6 +312,17 @@ int kernel_patch(unsigned long addr, const void *before, const void *after,
 int kernel_get_qaflags(unsigned char qaflags[16]);
 int kernel_set_qaflags(const unsigned char qaflags[16]);
 
+int kernel_get_targetid(unsigned char *targetid);
+int kernel_set_targetid(unsigned char targetid);
+
+#if defined(__PROSPERO__)
+int kernel_get_utokflags(unsigned char *utokflags);
+int kernel_set_utokflags(unsigned char utokflags);
+
+int kernel_get_secflags(unsigned int *secflags);
+int kernel_set_secflags(unsigned int secflags);
+#endif
+
 unsigned long kernel_get_vmem_entry(int pid, unsigned long addr);
 int kernel_get_vmem_protection(int pid, unsigned long addr, unsigned long len);
 int kernel_set_vmem_protection(int pid, unsigned long addr, unsigned long len,
