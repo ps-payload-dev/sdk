@@ -29,6 +29,102 @@ static int patch_mmap(void) {
   int err = 0;
 
   switch (fw) {
+  case 0x105:
+  case 0x106:
+  case 0x107:
+    patch1 = 0x003E1F40;
+    patch2 = 0x003E1F50;
+    patch3 = 0x003A5FB9;
+    break;
+  case 0x150:
+    patch1 = 0x003E5480;
+    patch2 = 0x003E5490;
+    patch3 = 0x003A8629;
+    break;
+  case 0x151:
+    patch1 = 0x003E5800;
+    patch2 = 0x003E5810;
+    patch3 = 0x003A8929;
+    break;
+  case 0x152:
+    patch1 = 0x003E58E0;
+    patch2 = 0x003E58F0;
+    patch3 = 0x003A8A09;
+    break;
+  case 0x160:
+  case 0x161:
+  case 0x162:
+    patch1 = 0x003E76A0;
+    patch2 = 0x003E76B0;
+    patch3 = 0x003A9119;
+    break;
+  case 0x170:
+  case 0x171:
+  case 0x172:
+  case 0x174:
+    patch1 = 0x003F3000;
+    patch2 = 0x003F3010;
+    patch3 = 0x003B4943;
+    break;
+  case 0x175:
+    patch1 = 0x003F5190;
+    patch2 = 0x003F51A0;
+    patch3 = 0x003B6803;
+    break;
+  case 0x176:
+    patch1 = 0x003F5200;
+    patch2 = 0x003F5210;
+    patch3 = 0x003B6873;
+    break;
+  case 0x200:
+    patch1 = 0x00432380;
+    patch2 = 0x00432390;
+    patch3 = 0x003ED9F5;
+    break;
+  case 0x201:
+    patch1 = 0x004323F0;
+    patch2 = 0x00432400;
+    patch3 = 0x003EDA65;
+    break;
+  case 0x202:
+    patch1 = 0x00432530;
+    patch2 = 0x00432540;
+    patch3 = 0x003EDAE5;
+    break;
+  case 0x203:
+  case 0x204:
+    patch1 = 0x00432710;
+    patch2 = 0x00432720;
+    patch3 = 0x003EDCC5;
+    break;
+  case 0x250:
+  case 0x251:
+    patch1 = 0x004383C0;
+    patch2 = 0x004383D0;
+    patch3 = 0x003F05A9;
+    break;
+  case 0x255:
+  case 0x257:
+    patch1 = 0x00438D00;
+    patch2 = 0x00438D10;
+    patch3 = 0x003F0D49;
+    break;
+  case 0x300:
+    patch1 = 0x0045C190;
+    patch2 = 0x0045C1A0;
+    patch3 = 0x00414115;
+    break;
+  case 0x310:
+  case 0x311:
+    patch1 = 0x0045C230;
+    patch2 = 0x0045C240;
+    patch3 = 0x004141B5;
+    break;
+  case 0x315:
+    patch1 = 0x0045C240;
+    patch2 = 0x0045C250;
+    patch3 = 0x00414165;
+    break;
   case 0x350:
     patch1 = 0x00394BF0;
     patch2 = 0x00394C00;
@@ -141,10 +237,11 @@ static int patch_mmap(void) {
     patch3 = 0x003C427D;
     break;
   case 0x556:
-    patch1 = 0x001B4C00;
-    patch2 = 0x001B4C10;
-    patch3 = 0x003C427D;
-    break;
+    /* 5.56's kernel dump is byte-identical to 6.00's (same MD5) -- an
+       emergency release on 6.00's keys before 6.00 itself shipped,
+       reusing the same kernel image. Its SceShellCore and SceRemotePlay
+       are genuinely distinct from 6.00's, unlike the kernel; that's
+       tracked separately, not here. */
   case 0x600:
     patch1 = 0x00459490;
     patch2 = 0x004594A0;
