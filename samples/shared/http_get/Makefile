@@ -20,7 +20,12 @@ ELF := http_get.elf
 include $(firstword $(wildcard ../sample.mk ../../sample.mk))
 ifdef PLATFORM
 
-CFLAGS := -Wall -Werror -g -lSceNet -lSceNetCtl -lSceSsl -lSceHttp
+CFLAGS := -Wall -Werror -g
+ifeq ($(PLATFORM),ps4)
+CFLAGS += -lSceSysmodule
+else
+CFLAGS += -lSceNet -lSceNetCtl -lSceSsl -lSceHttp
+endif
 
 all: $(ELF)
 
