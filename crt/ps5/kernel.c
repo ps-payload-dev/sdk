@@ -157,10 +157,22 @@ static unsigned long kernel_find_dmap_base(void) {
   return pml4u - cr3;
 }
 
-static unsigned long kernel_find_iommu_softc(void) {
+/**
+ * Search kernel data for the IOMMU softc. It only runs when an IOMMU write is
+ * asked for, never as part of payload startup.
+ *
+ * The data that is searched holds pointers that are no longer valid, e.g.,
+ * thread0 keeps a queue link into the kernel stack of a thread that exited
+ * during boot. Reading an unmapped kernel address is a panic, so every
+ * candidate is looked up in the kernel page tables first, and then read via
+ * the direct map.
+ **/
+unsigned long __kernel_find_iommu_softc(void) {
   unsigned long softc;
   unsigned long kaddr;
   unsigned long paddr;
+  unsigned long phys;
+  unsigned long plen;
 
   for (kaddr = KERNEL_ADDRESS_ALLPROC; kaddr >= KERNEL_ADDRESS_DATA_BASE + 8;
        kaddr -= 8) {
@@ -170,7 +182,11 @@ static unsigned long kernel_find_iommu_softc(void) {
     if (!kernel_is_heap_addr(softc)) {
       continue;
     }
-    if (kernel_copyout(softc + 0x48, &paddr, sizeof(paddr))) {
+    if (kernel_proc_getpaddr(0, softc + 0x48, &phys, &plen)) {
+      continue;
+    }
+    if (kernel_copyout(KERNEL_ADDRESS_DMAP_BASE + phys, &paddr,
+                       sizeof(paddr))) {
       continue;
     }
     if (paddr == 0xfdd80000UL) {
@@ -241,10 +257,6 @@ int __kernel_init(payload_args_t *args) {
   if (!(KERNEL_ADDRESS_DMAP_BASE = kernel_find_dmap_base())) {
     return -ENOSYS;
   }
-  if (!(KERNEL_ADDRESS_IOMMU_SOFTC = kernel_find_iommu_softc())) {
-    return -ENOSYS;
-  }
-
   if (KERNEL_DLSYM(0x1, "__error", &sdk__error)) {
     if (KERNEL_DLSYM(0x2001, "__error", &sdk__error)) {
       return -1;

@@ -48,6 +48,8 @@ static unsigned long iommu_mmio_kaddr = 0;
 static unsigned long iommu_cb_base = 0;
 static unsigned long iommu_cb_index = 0;
 
+unsigned long __kernel_find_iommu_softc(void);
+
 /**
  * Initialize the global state.
  **/
@@ -55,7 +57,8 @@ static int iommu_init(void) {
   if (iommu_mmio_kaddr) {
     return 0;
   }
-  if (!KERNEL_ADDRESS_IOMMU_SOFTC) {
+  if (!KERNEL_ADDRESS_IOMMU_SOFTC &&
+      !(KERNEL_ADDRESS_IOMMU_SOFTC = __kernel_find_iommu_softc())) {
     return -1;
   }
 
