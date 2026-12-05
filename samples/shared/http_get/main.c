@@ -59,7 +59,10 @@ along with this program; see the file COPYING. If not, see
 // is turned off, see http_init(). A real program should load the root
 // certificates it trusts with sceHttpsLoadCert() instead, which takes each
 // root as a separate PEM encoded entry.
-#define URL "https://example.com"
+#define URL "https://github.com"
+
+// github.com sends response headers larger than the default buffer
+#define HEADER_MAX 0x10000
 
 #if defined(__PROSPERO__)
 int sceNetInit();
@@ -70,6 +73,7 @@ int sceSslTerm(int);
 int sceHttpInit(int, int, size_t);
 int sceHttpTerm(int);
 int sceHttpsSetSslCallback(int, void *, void *);
+int sceHttpSetResponseHeaderMaxSize(int, size_t);
 int sceHttpCreateTemplate(int, const char *, int, int);
 int sceHttpDeleteTemplate(int);
 int sceHttpCreateConnectionWithURL(int, const char *, int);
@@ -96,6 +100,7 @@ static struct {
   int (*http_init)(int, int, size_t);
   int (*http_term)(int);
   int (*set_ssl_callback)(int, void *, void *);
+  int (*set_header_max)(int, size_t);
   int (*create_template)(int, const char *, int, int);
   int (*delete_template)(int);
   int (*create_connection)(int, const char *, int);
@@ -148,6 +153,7 @@ static int load_api(void) {
   api.http_init = sceHttpInit;
   api.http_term = sceHttpTerm;
   api.set_ssl_callback = sceHttpsSetSslCallback;
+  api.set_header_max = sceHttpSetResponseHeaderMaxSize;
   api.create_template = sceHttpCreateTemplate;
   api.delete_template = sceHttpDeleteTemplate;
   api.create_connection = sceHttpCreateConnectionWithURL;
@@ -184,6 +190,7 @@ static int load_api(void) {
   REQUIRE(http_init, "sceHttpInit");
   REQUIRE(http_term, "sceHttpTerm");
   REQUIRE(set_ssl_callback, "sceHttpsSetSslCallback");
+  REQUIRE(set_header_max, "sceHttpSetResponseHeaderMaxSize");
   REQUIRE(create_template, "sceHttpCreateTemplate");
   REQUIRE(delete_template, "sceHttpDeleteTemplate");
   REQUIRE(create_connection, "sceHttpCreateConnectionWithURL");
@@ -215,6 +222,7 @@ static int http_init(const char *agent, const char *url) {
        api.http_init(g_libnetMemId, g_libsslCtxId, 512 * 1024));
   STEP(g_tmplId, api.create_template(g_libhttpCtxId, agent,
                                      SCE_HTTP_VERSION_1_1, 1));
+  STEP(r, api.set_header_max(g_tmplId, HEADER_MAX));
   if (!strncmp(url, "https:", 6)) {
     STEP(r, api.set_ssl_callback(g_tmplId, ssl_callback, NULL));
   }
