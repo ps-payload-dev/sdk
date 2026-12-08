@@ -39,7 +39,7 @@ $ brew install socat cmake meson python && pip3 install pyelftools # optional
 ```
 
 ## Quick-start
-Download a binary distribution from a [release of this SDK][rel], install it, and set its location (see
+Download a binary distribution from the [latest build of this SDK][rel], install it, and set its location (see
 [Environment](#environment)):
 ```console
 $ sudo unzip -d /opt/ps-payload-sdk ps4-payload-sdk.zip && sudo mv /opt/ps-payload-sdk/ps4-payload-sdk /opt/ps-payload-sdk/ps4
@@ -56,7 +56,7 @@ The samples and `libcxx.sh` find the SDK through `PS4_PAYLOAD_SDK` and
 macOS and Windows. To set them again later, or undo that setup:
 ```console
 $ make <ps4 | ps5 | all> setenv
-$ /opt/ps-payload-sdk/ps5/bin/prospero-setenv # the same, also from a release
+$ /opt/ps-payload-sdk/ps5/bin/prospero-setenv # the same, also from a build
 > <ps5 folder>\win\prospero-setenv.cmd # Windows, no administrator needed
 $ make <ps4 | ps5 | all> unsetenv # undo, or prospero-setenv --remove (/r on Windows)
 ```
@@ -145,7 +145,7 @@ Unless a file says otherwise, the rest is GPLv3+.
 [john]: https://github.com/john-tornblom
 [ps4-sdk]: https://github.com/ps4-payload-dev/sdk
 [ps5-sdk]: https://github.com/ps5-payload-dev/sdk
-[rel]: https://github.com/ps-payload-dev/sdk/releases
+[rel]: https://github.com/ps-payload-dev/sdk/actions/workflows/ubuntu-latest.yml?query=branch%3Amain+is%3Asuccess
 [elfldr]: https://github.com/ps-payload-dev/elfldr
 [websrv]: https://github.com/ps-payload-dev/websrv
 [bdj-ipv6-hen]: https://github.com/ps5-payload-dev/bdj-ipv6-hen
