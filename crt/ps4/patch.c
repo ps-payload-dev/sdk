@@ -467,6 +467,11 @@ static int patch_mmap(void) {
     patch2 = 0x003B3C30;
     patch3 = 0x001FCC01;
     break;
+  case 0x1404:
+    patch1 = 0x003B3B80;
+    patch2 = 0x003B3BA0;
+    patch3 = 0x001FCB71;
+    break;
   default:
     klog_printf("Unsupported firmware %x\n", fw);
   }
